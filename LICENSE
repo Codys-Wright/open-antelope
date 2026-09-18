@@ -1,0 +1,13 @@
+This project is licensed under the GNU General Public License v2.0 or later
+(GPL-2.0-or-later) to align with the Linux kernel and ALSA, in anticipation
+of an eventual kernel-side driver component.
+
+Userland-only crates (manager-server, tools/*) are also offered under this
+license. If a future need arises to dual-license userland components under
+a more permissive license (e.g. MIT/Apache-2.0), all contributors will be
+asked individually before any relicense.
+
+The full GPL-2.0 text is available at:
+    https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+Copyright (C) 2026 the antelope-galaxy32-linux contributors.

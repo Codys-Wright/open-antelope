@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "manager-server",
+    "tools/pcap-summary",
+]
+
+[workspace.package]
+edition = "2021"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/codywright/antelope-galaxy32-linux"
+rust-version = "1.75"

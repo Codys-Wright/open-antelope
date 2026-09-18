@@ -1,0 +1,5 @@
+{
+  "type": "notification",
+  "contents": "Server ver. 1.8.19 running on 192.168.0.38, 100.123.80.40, 10.10.10.186 port 2029\n\nAccepts remote connections to devices.\n\nPlugged devices:\nGalaxy32 with SN:4202524000109\n\nConnected clients:\n127.0.0.1\n127.0.0.1\n\n\nStatus: running\n",
+  "state": "running"
+}

@@ -1,0 +1,4564 @@
+[
+  {
+    "t": 14.703144,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 14.723112,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 16.329578,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 16.332544,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.150935,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      26,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.151515,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      26,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.256669,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      24,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.256847,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      24,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.363318,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      50,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.363839,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      50,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.467384,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 17.467763,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      0,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.301967,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.302143,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.408714,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      27,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.409154,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      27,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.514331,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      3,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.514559,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      3,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.616147,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      24,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.616345,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      24,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.722628,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      50,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 18.722998,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      50,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.349459,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      84,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.349654,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      84,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.455212,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      87,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.455381,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      87,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.560609,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      47,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.561072,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      47,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.665497,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      51,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 19.665726,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      51,
+      26,
+      50
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.292772,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      51,
+      26,
+      69
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.29298,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      51,
+      26,
+      69
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.399328,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      51,
+      26,
+      61
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.399692,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      51,
+      26,
+      61
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.505112,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 20.505312,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.443011,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      1,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.443497,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      1,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.546699,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      4,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.547757,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      4,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.861546,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      3,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.862039,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      3,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.967313,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      1,
+      0,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 21.967527,
+    "method": "set_antelope_tremolo_conf",
+    "args": [
+      53,
+      0,
+      0,
+      52,
+      51,
+      26,
+      49
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 22.873784,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 22.889659,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 26.007983,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 26.011932,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 27.041439,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      5,
+      2,
+      5,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 27.041623,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      5,
+      2,
+      5,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.189138,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      5,
+      2,
+      6,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.189389,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      5,
+      2,
+      6,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.290793,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      5,
+      2,
+      7,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.290994,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      5,
+      2,
+      7,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.396184,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      5,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 28.396638,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      5,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.339998,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      4,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.340573,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      4,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.44586,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      2,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.446286,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      2,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.551547,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      2,
+      1,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 29.552028,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      2,
+      1,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 30.184786,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      1,
+      0,
+      0,
+      1,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 30.185436,
+    "method": "set_api_550_conf",
+    "args": [
+      8,
+      0,
+      0,
+      0,
+      1,
+      2,
+      8,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 31.332541,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 31.345357,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 33.450055,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 33.45269,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.378485,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      43,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.378682,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      43,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.484768,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      48,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.485228,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      48,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.589333,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      49,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.589757,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      49,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.693938,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      52,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.694137,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      52,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.7957,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      61,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.795904,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      61,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.901127,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 34.901556,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      69,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.739497,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      68,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.740076,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      68,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.840894,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      59,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.842262,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      59,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.944237,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      58,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 35.944435,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      58,
+      0,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 36.677501,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      58,
+      7,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 36.677894,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      58,
+      7,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 36.783102,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      1,
+      63,
+      58,
+      23,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 36.783286,
+    "method": "set_altec_436c_conf",
+    "args": [
+      35,
+      0,
+      63,
+      58,
+      23,
+      0,
+      false
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 37.6,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 37.619419,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 40.251656,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        },
+        {
+          "type": 43,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 40.254357,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        },
+        {
+          "type": 43,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.109432,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      1,
+      49,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.110172,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      0,
+      49,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.215595,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      1,
+      35,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.216351,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      0,
+      35,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.321565,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      1,
+      32,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.322198,
+    "method": "set_gyratex_ix_conf",
+    "args": [
+      43,
+      0,
+      32,
+      59,
+      1,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 41.829087,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 41.844271,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 44.148301,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        },
+        {
+          "type": 43,
+          "inst": 0
+        },
+        {
+          "type": 47,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 44.15105,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        },
+        {
+          "type": 43,
+          "inst": 1
+        },
+        {
+          "type": 47,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.609737,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      57,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.609923,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      57,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.710275,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      60,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.710511,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      60,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.81569,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      61,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.81602,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      61,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.922542,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      62,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 45.922801,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      62,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.132372,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      64,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.132564,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      64,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.237849,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      73,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.238033,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      73,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.343192,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      1,
+      74,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 46.343381,
+    "method": "set_rd_47_conf",
+    "args": [
+      47,
+      0,
+      74,
+      55
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 47.180436,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 47.198247,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 51.541974,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        },
+        {
+          "type": 43,
+          "inst": 0
+        },
+        {
+          "type": 47,
+          "inst": 0
+        },
+        {
+          "type": 72,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 51.546983,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        },
+        {
+          "type": 43,
+          "inst": 1
+        },
+        {
+          "type": 47,
+          "inst": 1
+        },
+        {
+          "type": 72,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 53.071362,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 53.090243,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 60.634848,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        },
+        {
+          "type": 43,
+          "inst": 0
+        },
+        {
+          "type": 47,
+          "inst": 0
+        },
+        {
+          "type": 72,
+          "inst": 0
+        },
+        {
+          "type": 52,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 60.687609,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        },
+        {
+          "type": 43,
+          "inst": 1
+        },
+        {
+          "type": 47,
+          "inst": 1
+        },
+        {
+          "type": 72,
+          "inst": 1
+        },
+        {
+          "type": 52,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 60.73483,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      0,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 60.735417,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      0,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 61.979019,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      55,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 61.979268,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      55,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.080977,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      86,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.081341,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      86,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.186701,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      82,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.18693,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      82,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.292371,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      28,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.292854,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      28,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.398267,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 62.398463,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      20,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.022046,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      18,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.02237,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      18,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.126063,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      58,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.126622,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      58,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.228691,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.228926,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      0,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.95435,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      12,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 63.954923,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      12,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 64.060139,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 64.060337,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      0,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 64.996164,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      33,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 64.996656,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      33,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 65.101559,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      77,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 65.102101,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      77,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 65.207323,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 65.207551,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 66.882489,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 66.882849,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 67.187977,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 67.188288,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 67.807048,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 67.807537,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.119709,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.119981,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.541724,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.542315,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.751512,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 68.751891,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 69.475038,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 69.475274,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 69.884076,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 69.884663,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.198301,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.198646,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.405261,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.405453,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.611662,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 70.61194,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 71.241652,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 71.242239,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 71.450086,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      0,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 71.45164,
+    "method": "set_antares_autotune_conf",
+    "args": [
+      52,
+      1,
+      0,
+      0,
+      0,
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      0,
+      0,
+      0,
+      100,
+      0,
+      95,
+      88,
+      12,
+      30,
+      38,
+      0,
+      55,
+      500,
+      500,
+      20,
+      18,
+      70,
+      10
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 79.511876,
+    "method": "get_afx_remaining_featured_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 79.530204,
+    "method": "get_afx_available_instances",
+    "args": [],
+    "kwargs": {}
+  },
+  {
+    "t": 84.1353,
+    "method": "set_afx_order",
+    "args": [
+      0,
+      [
+        {
+          "type": 53,
+          "inst": 0
+        },
+        {
+          "type": 8,
+          "inst": 0
+        },
+        {
+          "type": 35,
+          "inst": 0
+        },
+        {
+          "type": 43,
+          "inst": 0
+        },
+        {
+          "type": 47,
+          "inst": 0
+        },
+        {
+          "type": 72,
+          "inst": 0
+        },
+        {
+          "type": 52,
+          "inst": 0
+        },
+        {
+          "type": 7,
+          "inst": 0
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 84.13885,
+    "method": "set_afx_order",
+    "args": [
+      1,
+      [
+        {
+          "type": 53,
+          "inst": 1
+        },
+        {
+          "type": 8,
+          "inst": 1
+        },
+        {
+          "type": 35,
+          "inst": 1
+        },
+        {
+          "type": 43,
+          "inst": 1
+        },
+        {
+          "type": 47,
+          "inst": 1
+        },
+        {
+          "type": 72,
+          "inst": 1
+        },
+        {
+          "type": 52,
+          "inst": 1
+        },
+        {
+          "type": 7,
+          "inst": 1
+        }
+      ]
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 85.076712,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      0,
+      8,
+      0,
+      7,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 85.077242,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      0,
+      8,
+      0,
+      7,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 85.182716,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      0,
+      8,
+      0,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 85.183488,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      0,
+      8,
+      0,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 86.940975,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      0,
+      8,
+      2,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 86.941499,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      0,
+      8,
+      2,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.046718,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      0,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.046909,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      0,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.876752,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      2,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.876957,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      2,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.982138,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      3,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 87.982337,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      3,
+      8,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 88.710991,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      1,
+      0,
+      8,
+      3,
+      12,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  },
+  {
+    "t": 88.711505,
+    "method": "set_neve_1073_conf",
+    "args": [
+      7,
+      0,
+      0,
+      8,
+      3,
+      12,
+      3,
+      5,
+      0,
+      0
+    ],
+    "kwargs": {}
+  }
+]

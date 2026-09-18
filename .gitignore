@@ -1,0 +1,23 @@
+# Rust
+/target
+**/target
+
+# Captures (can be large; opt-in commit only)
+/captures/*.pcap
+/captures/*.pcapng
+/captures/*.gz
+!/captures/.gitkeep
+!/captures/README.md
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local notes scratch space
+notes/scratch/
+
+# direnv
+.direnv/
+.envrc.local

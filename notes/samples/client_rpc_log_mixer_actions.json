@@ -1,0 +1,887 @@
+[
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 6,
+      "pan": 62,
+      "mute": 1,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 2,
+      "mute": 1,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 6,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 7,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 7,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 8,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 8,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 9,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 9,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 10,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 10,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 11,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 11,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 12,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 12,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 11,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 11,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 10,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 10,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 9,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 9,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 8,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 8,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 7,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 7,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      2
+    ],
+    "kwargs": {
+      "sender": 2,
+      "level": 6,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 5,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 7,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 11,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 14,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 17,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 21,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 24,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 26,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 28,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 32,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 38,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 42,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 44,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 46,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 48,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 50,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 53,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 56,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 58,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 60,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 62,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 61,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 59,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 55,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 53,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 46,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 33,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 28,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 23,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 10,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  },
+  {
+    "method": "set_mixer",
+    "args": [
+      0,
+      1
+    ],
+    "kwargs": {
+      "sender": 1,
+      "level": 6,
+      "pan": 2,
+      "mute": 0,
+      "solo": 0,
+      "send": 96
+    }
+  }
+]
