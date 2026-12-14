@@ -1,10 +1,16 @@
-# antelope-galaxy32-linux
+# open-antelope
 
-A community effort to bring the **Antelope Audio Galaxy 32** (and, by
-extension, the wider Antelope ecosystem that shares its software stack) to
-Linux. Inspired by [`jamie-steele/presonus-quantum2626-linux`][q2626] but
-starting one layer up the stack, where the early wins are bigger.
+**Open-source Linux driver and tools for Antelope Audio interfaces**, the
+counterpart of [open-apollo][oa] for Universal Audio's Apollos.
 
+It starts with the **Galaxy 32 Synergy Core**: the Manager Server control
+protocol first (decoded here, used by patchbay's Antelope adapter), then a
+Thunderbolt audio driver (`docs/THUNDERBOLT.md`). Antelope's macOS driver
+covers about twenty Thunderbolt models with one kext, so the driver should
+reach most of the range. Inspired by
+[`jamie-steele/presonus-quantum2626-linux`][q2626] as well.
+
+[oa]: https://github.com/rolotrealanis98/open-apollo
 [q2626]: https://github.com/jamie-steele/presonus-quantum2626-linux
 
 ## Status

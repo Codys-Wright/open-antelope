@@ -1,5 +1,5 @@
 {
-  description = "antelope-galaxy32-linux dev shell";
+  description = "open-antelope dev shell";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -43,12 +43,12 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          name = "antelope-galaxy32-linux";
+          name = "open-antelope";
 
           packages = commonPkgs ++ capturePkgs;
 
           shellHook = ''
-            echo "antelope-galaxy32-linux dev shell"
+            echo "open-antelope dev shell"
             echo "  rust:    $(rustc --version)"
             echo "  cargo:   $(cargo --version)"
             echo "  tcpdump: $(tcpdump --version 2>&1 | head -n1)"

@@ -8,5 +8,5 @@ members = [
 [workspace.package]
 edition = "2021"
 license = "GPL-2.0-or-later"
-repository = "https://github.com/codywright/antelope-galaxy32-linux"
+repository = "https://github.com/Codys-Wright/open-antelope"
 rust-version = "1.75"
