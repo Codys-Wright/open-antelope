@@ -1630,6 +1630,9 @@ static void gx_teardown(struct galaxy *g)
 		dev_info(&pdev->dev, "%lu code-10 message(s) were dropped\n", g->q_dropped);
 }
 
+static void gx_assign_work_fn(struct work_struct *work);
+static DECLARE_WORK(gx_assign_work, gx_assign_work_fn);
+
 static int gx_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 {
 	struct galaxy *g;
@@ -1638,7 +1641,14 @@ static int gx_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 
 	if (!pci_resource_start(pdev, 0) || pci_resource_len(pdev, 0) < 0x9000 ||
 	    !pdev->resource[0].parent) {
-		dev_err(&pdev->dev, "BAR0 not assigned (%pR), giving up\n", &pdev->resource[0]);
+		/*
+		 * Hot-plugged while the module was loaded: the PCI core left the
+		 * classless BAR unassigned. pciehp holds the rescan lock while it
+		 * probes us, so assign it from a work item, which re-attaches.
+		 */
+		dev_info(&pdev->dev, "BAR0 not assigned (%pR): assigning it, then probing again\n",
+			 &pdev->resource[0]);
+		schedule_work(&gx_assign_work);
 		return -ENODEV;
 	}
 
@@ -1829,6 +1839,19 @@ static void gx_assign_bar(void)
 	}
 }
 
+/* The hot-plug path: assign, then attach every Galaxy still without a driver. */
+static void gx_assign_work_fn(struct work_struct *work)
+{
+	struct pci_dev *dev = NULL;
+
+	gx_assign_bar();
+	while ((dev = pci_get_device(GX_VID, GX_DID, dev)))
+		if (!dev->dev.driver && dev->resource[0].parent)
+			if (device_attach(&dev->dev) < 0)
+				pr_warn("snd_galaxy: %s: attach after BAR assignment failed\n",
+					pci_name(dev));
+}
+
 static int __init gx_init(void)
 {
 	gx_assign_bar();
@@ -1837,6 +1860,7 @@ static int __init gx_init(void)
 
 static void __exit gx_exit(void)
 {
+	cancel_work_sync(&gx_assign_work);
 	pci_unregister_driver(&gx_driver);
 	ida_destroy(&gx_ida);
 }
