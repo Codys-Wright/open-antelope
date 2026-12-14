@@ -1,5 +1,11 @@
 #![recursion_limit = "512"]
-//! Antelope Manager Server — Rust reimplementation (WIP).
+//! Antelope Manager Server — a Linux replacement.
+//!
+//! The running server is [`backend`] (the device: `/dev/galaxyN` or a
+//! simulated Galaxy 32) -> [`engine`] (reports, one request in flight,
+//! cyclic merge, handshake; built on [`codec`]) -> [`server`] (admin and
+//! control TCP services, multicast beacon). The modules below describe the
+//! older typed views that predate the generic, schema-driven engine.
 //!
 //! This crate is structured around three layers, intentionally kept
 //! independent so each can evolve as the protocol RE work progresses:
@@ -24,9 +30,13 @@
 //! (see `notes/` and `docs/PROTOCOL.md`). Anything not yet observed is
 //! either omitted or marked `TBD`.
 
+pub mod backend;
+pub mod codec;
 pub mod device;
+pub mod engine;
 pub mod model;
 pub mod protocol;
+pub mod samples;
 pub mod server;
 
 pub use protocol::{
