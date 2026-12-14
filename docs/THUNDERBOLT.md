@@ -37,6 +37,31 @@ Control path on macOS: panel / Launcher → Manager Server (TCP, see
 reports are what `AntelopeTBMessage` carries to the firmware. Verifying
 that is step 3 below.
 
+## On Linux (THEBATTLESHIP, 2026-12-14)
+
+Chain: ASM4242 USB4 host → OWC Thunderbolt Hub → UA Twin X / UA x16D
+option card → Galaxy32. bolt enrolls it (`boltctl enroll --policy auto`);
+the Galaxy enumerates as `1d4b:a2d0` / subsystem `1d4b:3040`, x1 at
+2.5 GT/s, exactly as on macOS.
+
+**Linux never gives it a BAR.** The Galaxy reports PCI class `0x000000`,
+and `drivers/pci/setup-bus.c` skips classless devices ("Don't touch
+classless devices or host bridges or IOAPICs"): no memory window on its
+bridge, BAR0 left unassigned (it reads back `0xfffc0000` from the device,
+`<unassigned>` after clearing it). macOS matches by id and never cares.
+Options for the driver:
+
+1. a PCI quirk giving `1d4b:a2d0` a real class at enumeration (built-in
+   only: a kernel patch);
+2. the driver sizing its bridge window and assigning BAR0 itself at probe;
+3. for a read-only register dump before either: program the bridge
+   window and BAR by hand (`setpci`) and read through a throwaway module.
+
+Separately, a deep Thunderbolt chain exhausts the default 2 MiB of MMIO a
+hotplug bridge reserves (`BAR 0 … can't assign; no space`); nix-config
+sets `pci=hpmmiosize=16M`, and removing the chain's top bridge plus a PCI
+rescan re-sizes it in place.
+
 ## Plan
 
 1. **Enumerate on Linux.** Plug the Galaxy into THEBATTLESHIP's USB4 port
