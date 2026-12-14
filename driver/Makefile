@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-obj-m := galaxy_probe.o
+obj-m := galaxy_probe.o snd-galaxy.o
+snd-galaxy-y := galaxy.o
 
 KDIR ?= /lib/modules/$(shell uname -r)/build
 
