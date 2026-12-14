@@ -67,27 +67,27 @@ exists, this likely means proxying control traffic to the device via a
 co-resident macOS/Windows machine. Out of scope for now; mentioned for
 completeness.
 
-## Clean-room rules
+## Rules
 
-To keep this project legally defensible and free of contamination:
+This is reverse engineering for **interoperability** (DMCA §1201(f), EU
+Directive 2009/24/EC Art. 6), on hardware we own. It is **not** clean-room:
+every tool is allowed, including disassembling and decompiling Antelope's
+kext, Manager Server and panels, and tracing them with DTrace.
 
-1. **Never paste decompiler output into the repo.** Not into code, not into
-   docs, not into comments. Describe what the protocol *does*, never what
-   Antelope's binary *says*.
-2. **Never copy Antelope strings, art, or symbols.** No GUIDs, no error
-   message text, no resource names.
-3. **Public-doc citations are fine** (see `PROTOCOL.md` "What we know from
-   public docs"). Link, don't paraphrase from leaked sources.
-4. **Hardware you own.** Only RE devices that the contributor lawfully
-   owns. Don't bring in pcaps from someone else's network.
-5. **No firmware extraction or redistribution** — even of stuff we own.
-   Owning the device gives us the right to study it, not to publish its
-   firmware.
-6. **One person can both observe and implement.** The strict two-room
-   clean-room model (separate "spec writer" and "implementer") is *not*
-   legally required for interoperability RE in the US/EU and would slow us
-   to a crawl. We use a relaxed model: anyone may decode and implement, but
-   the rules above are absolute.
+1. **Use whatever is there.** Ghidra on `AntelopeUnifiedDriver.kext` (its
+   C++ symbols are intact), DTrace on the kext, lldb on the Manager Server,
+   pcaps, ioreg. Decompiler excerpts, symbol names and strings may go in
+   `notes/` when they explain a finding.
+2. **Write our own code.** The driver and the server are written from what
+   we learned (register maps, sequences, message layouts), not pasted
+   decompiled functions.
+3. **Don't redistribute Antelope's files.** No kext, firmware images,
+   Manager Server binaries or panel assets in the repo or in releases. If
+   something from the vendor install is needed at runtime, read it from
+   the user's own install, as Open Apollo does.
+4. **Hardware we own.** Only capture and trace devices and networks we own.
+5. **Never touch firmware update paths.** The update/bootloader personality
+   (`1d4b:b2d0`) and anything that flashes the device is off limits.
 
 ## Tooling
 
@@ -97,6 +97,7 @@ To keep this project legally defensible and free of contamination:
 - **Wireshark Lua dissectors** — once we know the framing, write a dissector
   so we can read live captures naturally. Add under `tools/dissectors/`.
 - **`nom` or `binrw`** — Rust parser combinators for binary frames.
-- **Ghidra** — *only* for an emergency where the wire protocol is opaque
-  and we need to peek at the official server's logic. Findings recorded as
-  protocol descriptions, never as code or pseudocode.
+- **Ghidra** — the kext (`AntelopeUnifiedDriver`, symbols intact) and the
+  Manager Server. A normal tool here, not an emergency one.
+- **DTrace** (`fbt` on the kext, SIP partly off on the test Mac) — the
+  real order of register writes, DMA setup and messages.
