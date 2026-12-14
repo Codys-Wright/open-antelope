@@ -42,7 +42,8 @@ Manager Server channel anyway.
       pcap-summary/          Rust crate — pcap triage helper
     docs/
       PROTOCOL.md            Living document of the discovered wire protocol
-      REVERSE_ENGINEERING.md Methodology + clean-room rules
+      REVERSE_ENGINEERING.md Methodology + rules
+      THUNDERBOLT.md         The Thunderbolt audio driver: what we know, the plan
     captures/                .pcap files (gitignored by default)
     notes/                   Free-form scratch findings
 
@@ -70,12 +71,13 @@ Then, on the same or another machine, summarize the pcap:
 
 ## Legal
 
-This project is a clean-room reverse engineering effort for **interoperability
+This project is a reverse engineering effort for **interoperability
 purposes**, performed on hardware the contributors lawfully own. In the United
 States this is protected under DMCA §1201(f); in the EU under
-Directive 2009/24/EC Art. 6. We do not redistribute Antelope firmware, drivers,
-binaries, or extracted strings. Contributors should never paste decompiler
-output into this repo. See `docs/REVERSE_ENGINEERING.md`.
+Directive 2009/24/EC Art. 6. It is not clean-room: we study Antelope's
+own drivers and software directly. We do not redistribute Antelope firmware,
+drivers or binaries, and our code is our own. See
+`docs/REVERSE_ENGINEERING.md`.
 
 ## License
 
