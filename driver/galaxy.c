@@ -456,10 +456,18 @@ static void gx_queue_cpanel(struct galaxy *g, const u8 *msg, u32 len)
 	g->q_count++;
 	spin_unlock(&g->q_lock);
 	kfree(old);
-	if (old)
-		dev_warn_ratelimited(&g->pdev->dev,
-				     "code-10 queue full, dropped oldest (%lu dropped so far)\n",
-				     dropped);
+	if (old) {
+		/*
+		 * Normal while nothing reads /dev/galaxyN: the device sends its
+		 * state report ~30x/s. One line per 10 s with the running count.
+		 */
+		static DEFINE_RATELIMIT_STATE(rs, 10 * HZ, 1);
+
+		if (__ratelimit(&rs))
+			dev_info(&g->pdev->dev,
+				 "code-10 queue full (nobody reading /dev/galaxy), %lu dropped so far\n",
+				 dropped);
+	}
 	wake_up_interruptible(&g->q_wq);
 }
 
@@ -1211,6 +1219,35 @@ static int gx_pcm_prepare(struct snd_pcm_substream *ss)
 	return ret;
 }
 
+/*
+ * The hardware does not start at block 0: 2 ms after stream-on the position
+ * already reads ~3000 frames into the 4032-frame ring (2026-12-14). The kext
+ * never assumes a start position either; IOAudioEngine aligns on the wrap
+ * interrupt (takeTimeStamp, §3.5, §4.1.10). ALSA's buffer offsets are
+ * absolute, so wait here (the PCM is nonatomic) until the position wraps to
+ * the start of the ring: from then on the pointer starts near 0 and the data
+ * an application pre-filled at offset 0 is the next thing played. At most one
+ * ring (84 ms at 48 kHz). hw_lock held.
+ */
+static void gx_wait_wrap(struct galaxy *g)
+{
+	unsigned long end;
+	unsigned int prev, pos;
+
+	if (!g->hw_rate || !g->hw_frames || g->gone)
+		return;
+	end = jiffies + msecs_to_jiffies(g->hw_frames * 1000 / g->hw_rate + 50);
+	prev = gx_hw_pos(g);
+	while (time_before(jiffies, end)) {
+		usleep_range(100, 200);
+		pos = gx_hw_pos(g);
+		if (pos < prev)
+			return;
+		prev = pos;
+	}
+	dev_warn(&g->pdev->dev, "no ring wrap within a buffer (position %u)\n", prev);
+}
+
 static int gx_pcm_trigger(struct snd_pcm_substream *ss, int cmd)
 {
 	struct galaxy *g = snd_pcm_substream_chip(ss);
@@ -1227,11 +1264,14 @@ static int gx_pcm_trigger(struct snd_pcm_substream *ss, int cmd)
 			ret = g->hw_dead ? -ENODEV : gx_hw_start_locked(g);
 		if (!ret) {
 			/*
-			 * A fresh hardware start begins at block 0. A direction
-			 * joining a running stream starts wherever the hardware is;
-			 * ALSA sees that as frames already done.
+			 * Fresh start or joining a running stream: either way the
+			 * direction goes live at the next ring wrap, so its pointer
+			 * starts near 0 (gx_wait_wrap).
 			 */
-			pos = joined ? gx_hw_pos(g) : 0;
+			gx_wait_wrap(g);
+			pos = gx_hw_pos(g);
+			if (!joined)
+				dev_info(&g->pdev->dev, "aligned on ring wrap, position %u\n", pos);
 			spin_lock_irq(&g->st_lock);
 			dr->last_pos = pos;
 			dr->accum = 0;
