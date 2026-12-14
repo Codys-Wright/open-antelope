@@ -99,7 +99,13 @@ pub async fn run(shared: Arc<Shared>) {
             shared
                 .accept_remote
                 .load(std::sync::atomic::Ordering::Relaxed),
-        );
+        )
+        .into_iter()
+        .filter(|i| {
+            let only = &shared.cfg.announce_interfaces;
+            i.loopback || only.is_empty() || only.iter().any(|n| *n == i.name)
+        })
+        .collect::<Vec<_>>();
         let live: HashSet<Ipv4Addr> = ifaces.iter().map(|i| i.addr).collect();
         sockets.retain(|ip, _| live.contains(ip));
         for iface in &ifaces {

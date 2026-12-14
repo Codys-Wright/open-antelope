@@ -53,6 +53,9 @@ pub struct ServerConfig {
     pub bind: IpAddr,
     /// Send multicast announces.
     pub announce: bool,
+    /// Interfaces to announce on (by name); empty = every multicast
+    /// interface. Loopback is always included.
+    pub announce_interfaces: Vec<String>,
     pub multicast: SocketAddrV4,
     /// `server_version` we announce. Antelope's clients compare it with
     /// their own; 1.8.20 is the release the decoded protocol comes from.
@@ -67,6 +70,7 @@ impl Default for ServerConfig {
             control_port: 2021,
             bind: IpAddr::V4(Ipv4Addr::UNSPECIFIED),
             announce: true,
+            announce_interfaces: Vec::new(),
             multicast: SocketAddrV4::new(MULTICAST_GROUP.parse().unwrap(), MULTICAST_PORT),
             server_version: "1.8.20".into(),
         }

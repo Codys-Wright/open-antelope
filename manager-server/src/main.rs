@@ -27,6 +27,7 @@ usage: antelope-manager-server (--device PATH | --fake) [options]
   --admin-port N        first admin port to try (default 2020)
   --control-port N      first control port to try (default 2021)
   --no-announce         do not send multicast announces
+  --announce-on IFACE   announce only on this interface (repeatable; loopback always)
   --server-version V    server_version to announce (default 1.8.20)
   --request-timeout-ms N  device reply timeout (default 3000)
 
@@ -60,6 +61,7 @@ fn parse_args() -> Result<Args> {
             "--admin-port" => a.server.admin_port = val("--admin-port")?.parse()?,
             "--control-port" => a.server.control_port = val("--control-port")?.parse()?,
             "--no-announce" => a.server.announce = false,
+            "--announce-on" => a.server.announce_interfaces.push(val("--announce-on")?),
             "--server-version" => a.server.server_version = val("--server-version")?,
             "--request-timeout-ms" => {
                 a.timeout = Duration::from_millis(val("--request-timeout-ms")?.parse()?)
