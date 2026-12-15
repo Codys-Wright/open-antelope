@@ -332,7 +332,12 @@ impl Engine {
                     auto_notify,
                 });
             }
-            if h.is_status_reply() && h.ext2 == sent.ext2 {
+            // The Galaxy 32 sets bit 31 on `ext2` too (get_daw_mode:
+            // id 0x80000075, ext2 0x80000013).
+            if h.is_status_reply() && h.ext2 & 0x7fff_ffff == sent.ext2 {
+                if let Some(g) = guard {
+                    g.note_reply();
+                }
                 return Err(RequestError::StatusReply(name.to_owned(), h.id));
             }
             debug!(name, got = ?h, "skipping a reply that does not match");

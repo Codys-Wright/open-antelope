@@ -35,6 +35,9 @@ pub struct FakeState {
     pub replies: HashMap<(u32, u32), Vec<u8>>,
     /// `ext2` selectors the device never answers.
     pub silent: HashSet<u32>,
+    /// `ext2` selectors answered with a status reply (bit 31 set on the id and
+    /// `ext2`), as the Galaxy 32 does for `get_daw_mode`.
+    pub unsupported: HashSet<u32>,
     /// Raw 0x73 body.
     pub cyclic_73: Vec<u8>,
     /// Raw 0x83 body.
@@ -280,6 +283,15 @@ impl DeviceBackend for FakeBackend {
                     }
                     s.written.push(rep.clone());
                     match h.id {
+                        ID_GET if s.unsupported.contains(&h.ext2) => Some(report(
+                            Header {
+                                id: 0x75 | 0x8000_0000,
+                                length: REPORT_SIZE as u32,
+                                ext2: h.ext2 | 0x8000_0000,
+                                ext3: h.ext3,
+                            },
+                            &[0; REPORT_SIZE - HEADER_LEN],
+                        )),
                         ID_GET if !s.silent.contains(&h.ext2) => {
                             let b = s
                                 .replies

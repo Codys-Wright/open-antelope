@@ -475,3 +475,16 @@ async fn deny_list_answers_wedge_gets_locally_and_breaker_trips() {
     assert!(f["error"].as_str().unwrap().contains("circuit breaker"), "{f}");
     assert_eq!(r.fake.lock().unwrap().written.len(), before);
 }
+
+#[tokio::test]
+async fn status_reply_with_bit31_ext2_fails_fast() {
+    let r = rig(true, Duration::from_secs(3)).await;
+    let mut c = Client::panel(r.server.control_addr().await).await;
+    r.fake.lock().unwrap().unsupported.insert(19);
+    let t0 = std::time::Instant::now();
+    c.call("get_daw_mode", json!([]), json!({})).await;
+    let f = c.next_non_cyclic(T).await.unwrap();
+    assert_eq!(f["COMMAND_STATUS"], "FAIL", "{f}");
+    assert!(f["error"].as_str().unwrap().contains("status reply"), "{f}");
+    assert!(t0.elapsed() < Duration::from_secs(1), "no 3 s timeout");
+}
