@@ -128,7 +128,8 @@ struct gx_dir {
 	unsigned int channels;
 	bool configured;		/* hw_params done */
 	unsigned int rate, frames;	/* from hw_params */
-	bool running;			/* triggered */
+	bool running;			/* live: the period thread advances it */
+	bool start_pending;		/* triggered, waiting for the period thread */
 	unsigned int last_pos;		/* frames, for period accounting */
 	unsigned int accum;
 };
@@ -193,6 +194,16 @@ struct galaxy {
 	struct snd_pcm *pcm;
 	struct mutex hw_lock;		/* shared hardware stream */
 	bool hw_running, hw_dead;
+	/*
+	 * Trigger never touches the hardware (it runs on the audio server's
+	 * realtime thread and must not sleep there): it records a request and
+	 * the period thread does the slow part (firmware round trips, waiting
+	 * for the ring wrap). Protected by st_lock; wrap_* by hw_lock.
+	 */
+	bool stop_pending;
+	bool wrap_wait;
+	unsigned int wrap_prev;
+	unsigned long wrap_end;
 	unsigned int hw_rate, hw_frames, hw_fpb;
 	spinlock_t st_lock;		/* gx_dir.running/ss/last_pos/accum */
 	struct gx_dir dir[2];		/* indexed by SNDRV_PCM_STREAM_* */
@@ -892,7 +903,22 @@ static void gx_hw_stop_locked(struct galaxy *g)
  */
 static int gx_hw_prepare_locked(struct galaxy *g, unsigned int rate, unsigned int frames)
 {
-	__le64 r64 = cpu_to_le64((u64)rate << 32);	/* §4.1.2: 32.32 fixed point */
+	/*
+	 * Geometry only. The firmware messages of §4.1 steps 1-2 (stream off,
+	 * set rate) are sent by gx_hw_start_locked on the period thread: prepare
+	 * can run on the audio server's realtime thread (xrun recovery), which
+	 * must never wait on message round trips.
+	 */
+	g->hw_rate = rate;
+	g->hw_frames = frames;
+	g->hw_fpb = gx_fpb(rate);			/* §3.3 step 1 */
+	return 0;
+}
+
+/* §4.1 steps 1-2: stream off, set rate. Period thread, hw_lock held. */
+static int gx_hw_set_rate_locked(struct galaxy *g)
+{
+	__le64 r64 = cpu_to_le64((u64)g->hw_rate << 32);	/* §4.1.2: 32.32 fixed point */
 	int st;
 
 	gx_sys(g, 0, GX_SYS_STREAM);			/* §4.1.1 system &= ~0x100 */
@@ -905,13 +931,10 @@ static int gx_hw_prepare_locked(struct galaxy *g, unsigned int rate, unsigned in
 	if (st < 0)
 		return st;
 	if (st) {
-		dev_err(&g->pdev->dev, "set rate %u: status %d\n", rate, st);
+		dev_err(&g->pdev->dev, "set rate %u: status %d\n", g->hw_rate, st);
 		return -EIO;
 	}
-	g->dev_rate = rate;
-	g->hw_rate = rate;
-	g->hw_frames = frames;
-	g->hw_fpb = gx_fpb(rate);			/* §3.3 step 1 */
+	g->dev_rate = g->hw_rate;
 	return 0;
 }
 
@@ -945,6 +968,9 @@ static int gx_hw_start_locked(struct galaxy *g)
 
 	if (g->gone)
 		return -ENODEV;
+	st = gx_hw_set_rate_locked(g);
+	if (st)
+		return st;
 	/* §4.1.3: read 0x4010-0x401c, for the log only */
 	dev_info(&g->pdev->dev, "start %u Hz: %u frames/buf, %u frames/block, %u blocks; ctrl regs %08x %08x %08x %08x\n",
 		 g->hw_rate, g->hw_frames, g->hw_fpb, blocks,
@@ -1002,6 +1028,94 @@ static int gx_hw_start_locked(struct galaxy *g)
 	return 0;
 }
 
+static bool gx_pending(struct galaxy *g)
+{
+	return READ_ONCE(g->dir[0].start_pending) || READ_ONCE(g->dir[1].start_pending) ||
+	       READ_ONCE(g->stop_pending);
+}
+
+/*
+ * The deferred half of trigger, on the period thread. A stop runs only if
+ * nothing is running or about to. A start brings the hardware up if needed
+ * (§4.1 messages) and then waits, without blocking this thread, for the
+ * ring to wrap: the hardware starts mid-ring, and ALSA's offsets are
+ * absolute, so a direction goes live at the wrap with its pointer near 0
+ * (see gx_wait_wrap's comment for the history).
+ */
+static void gx_service(struct galaxy *g)
+{
+	struct snd_pcm_substream *failed[2] = { NULL, NULL };
+	bool stop, start, any, go = false;
+	unsigned int d, pos = 0;
+	int ret = 0;
+
+	spin_lock_irq(&g->st_lock);
+	stop = g->stop_pending;
+	g->stop_pending = false;
+	start = g->dir[0].start_pending || g->dir[1].start_pending;
+	any = g->dir[0].running || g->dir[1].running || start;
+	spin_unlock_irq(&g->st_lock);
+
+	if (stop && !any) {
+		mutex_lock(&g->hw_lock);
+		g->wrap_wait = false;
+		gx_hw_stop_locked(g);
+		mutex_unlock(&g->hw_lock);
+	}
+	if (!start)
+		return;
+
+	mutex_lock(&g->hw_lock);
+	if (!g->hw_running) {
+		ret = g->hw_dead ? -ENODEV : gx_hw_start_locked(g);
+		g->wrap_wait = false;
+	}
+	if (!ret && !g->wrap_wait) {
+		g->wrap_wait = true;
+		g->wrap_prev = gx_hw_pos(g);
+		g->wrap_end = jiffies + msecs_to_jiffies(g->hw_rate ?
+				g->hw_frames * 1000 / g->hw_rate + 50 : 200);
+		mutex_unlock(&g->hw_lock);
+		return;
+	}
+	if (!ret) {
+		pos = gx_hw_pos(g);
+		if (pos < g->wrap_prev) {
+			go = true;
+		} else if (time_after(jiffies, g->wrap_end)) {
+			dev_warn(&g->pdev->dev, "no ring wrap within a buffer (position %u)\n", pos);
+			go = true;
+		} else {
+			g->wrap_prev = pos;
+			mutex_unlock(&g->hw_lock);
+			return;
+		}
+		g->wrap_wait = false;
+	}
+	spin_lock_irq(&g->st_lock);
+	for (d = 0; d < 2; d++) {
+		struct gx_dir *dr = &g->dir[d];
+
+		if (!dr->start_pending)
+			continue;
+		dr->start_pending = false;
+		if (ret) {
+			failed[d] = dr->ss;
+			continue;
+		}
+		dr->last_pos = pos;
+		dr->accum = 0;
+		WRITE_ONCE(dr->running, true);
+	}
+	spin_unlock_irq(&g->st_lock);
+	mutex_unlock(&g->hw_lock);
+	if (go)
+		dev_info(&g->pdev->dev, "aligned on ring wrap, position %u\n", pos);
+	for (d = 0; d < 2; d++)
+		if (failed[d])
+			snd_pcm_stop_xrun(failed[d]);
+}
+
 /*
  * Period thread: polls the hardware position (§3.4) and calls
  * snd_pcm_period_elapsed (§3.5 option 2). It is a thread rather than an
@@ -1017,10 +1131,15 @@ static int gx_pcm_thread(void *arg)
 
 	sched_set_fifo_low(current);
 	while (!kthread_should_stop()) {
+		gx_service(g);
 		if (!READ_ONCE(g->dir[0].running) && !READ_ONCE(g->dir[1].running)) {
+			if (gx_pending(g)) {
+				usleep_range(500, 750);	/* waiting for the ring wrap */
+				continue;
+			}
 			wait_event_interruptible(g->pcm_wq, READ_ONCE(g->dir[0].running) ||
 						 READ_ONCE(g->dir[1].running) ||
-						 kthread_should_stop());
+						 gx_pending(g) || kthread_should_stop());
 			continue;
 		}
 
@@ -1264,7 +1383,7 @@ static int gx_pcm_prepare(struct snd_pcm_substream *ss)
  * an application pre-filled at offset 0 is the next thing played. At most one
  * ring (84 ms at 48 kHz). hw_lock held.
  */
-static void gx_wait_wrap(struct galaxy *g)
+static void __maybe_unused gx_wait_wrap(struct galaxy *g)
 {
 	unsigned long end;
 	unsigned int prev, pos;
@@ -1287,46 +1406,36 @@ static int gx_pcm_trigger(struct snd_pcm_substream *ss, int cmd)
 {
 	struct galaxy *g = snd_pcm_substream_chip(ss);
 	struct gx_dir *dr = &g->dir[ss->stream];
-	bool joined, any;
-	unsigned int pos;
-	int ret = 0;
+	unsigned long flags;
+	bool any;
 
+	/*
+	 * Called on the audio server's realtime thread: record the request and
+	 * let the period thread do the work (gx_service). Never sleep here.
+	 */
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
-		mutex_lock(&g->hw_lock);
-		joined = g->hw_running;
-		if (!joined)
-			ret = g->hw_dead ? -ENODEV : gx_hw_start_locked(g);
-		if (!ret) {
-			/*
-			 * Fresh start or joining a running stream: either way the
-			 * direction goes live at the next ring wrap, so its pointer
-			 * starts near 0 (gx_wait_wrap).
-			 */
-			gx_wait_wrap(g);
-			pos = gx_hw_pos(g);
-			if (!joined)
-				dev_info(&g->pdev->dev, "aligned on ring wrap, position %u\n", pos);
-			spin_lock_irq(&g->st_lock);
-			dr->last_pos = pos;
-			dr->accum = 0;
-			WRITE_ONCE(dr->running, true);
-			spin_unlock_irq(&g->st_lock);
-			wake_up(&g->pcm_wq);
-		}
-		mutex_unlock(&g->hw_lock);
-		return ret;
-	case SNDRV_PCM_TRIGGER_STOP:
-		mutex_lock(&g->hw_lock);
-		spin_lock_irq(&g->st_lock);
+		if (READ_ONCE(g->hw_dead) || READ_ONCE(g->gone))
+			return -ENODEV;
+		spin_lock_irqsave(&g->st_lock, flags);
 		WRITE_ONCE(dr->running, false);
-		any = g->dir[0].running || g->dir[1].running;
-		spin_unlock_irq(&g->st_lock);
+		WRITE_ONCE(dr->start_pending, true);
+		g->stop_pending = false;
+		spin_unlock_irqrestore(&g->st_lock, flags);
+		wake_up(&g->pcm_wq);
+		return 0;
+	case SNDRV_PCM_TRIGGER_STOP:
+		spin_lock_irqsave(&g->st_lock, flags);
+		WRITE_ONCE(dr->running, false);
+		WRITE_ONCE(dr->start_pending, false);
+		any = g->dir[0].running || g->dir[1].running ||
+		      g->dir[0].start_pending || g->dir[1].start_pending;
 		if (!any)
-			gx_hw_stop_locked(g);
-		else if (ss->stream == SNDRV_PCM_STREAM_PLAYBACK)
+			g->stop_pending = true;
+		spin_unlock_irqrestore(&g->st_lock, flags);
+		if (any && ss->stream == SNDRV_PCM_STREAM_PLAYBACK)
 			memset(dr->buf.area, 0, dr->buf.bytes);	/* capture goes on: play silence */
-		mutex_unlock(&g->hw_lock);
+		wake_up(&g->pcm_wq);
 		return 0;
 	default:
 		return -EINVAL;
@@ -1336,11 +1445,12 @@ static int gx_pcm_trigger(struct snd_pcm_substream *ss, int cmd)
 static snd_pcm_uframes_t gx_pcm_pointer(struct snd_pcm_substream *ss)
 {
 	struct galaxy *g = snd_pcm_substream_chip(ss);
-	unsigned int pos = gx_hw_pos(g);
 
 	if (g->gone)
 		return SNDRV_PCM_POS_XRUN;
-	return pos;
+	if (!READ_ONCE(g->dir[ss->stream].running))
+		return 0;			/* started, not live until the ring wraps */
+	return gx_hw_pos(g);
 }
 
 /* Wait out a period-thread iteration, which may hold @ss. */
