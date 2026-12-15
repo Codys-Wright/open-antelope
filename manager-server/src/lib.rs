@@ -34,6 +34,7 @@ pub mod backend;
 pub mod codec;
 pub mod device;
 pub mod engine;
+pub mod guard;
 pub mod model;
 pub mod protocol;
 pub mod samples;

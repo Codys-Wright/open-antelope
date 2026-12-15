@@ -75,6 +75,10 @@ async fn run(
                     error!(header = ?Header::parse(&report), "read-only: backend refused a non-get report");
                     continue;
                 }
+                if crate::guard::is_known_wedge(&report) {
+                    error!(header = ?Header::parse(&report), "backend refused a known-wedge get");
+                    continue;
+                }
                 if let Err(e) = write_message(&fd, &pcie::wrap(&report)).await {
                     error!(error = %e, "device write failed");
                     if e.raw_os_error() == Some(libc::ENODEV) { break; }

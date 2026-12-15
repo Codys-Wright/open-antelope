@@ -26,8 +26,9 @@ use crate::codec::report::{
 };
 use crate::codec::segment::{Fed, Reassembler};
 use crate::codec::{layout, Factory, Header, Route};
+use crate::guard::{Guard, Verdict};
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct EngineConfig {
     /// Refuse everything but pure `get_*` reads (0x74).
     pub read_only: bool,
@@ -35,6 +36,8 @@ pub struct EngineConfig {
     pub request_timeout: Duration,
     /// Cyclic merge period (Antelope: 33 ms).
     pub cyclic_interval: Duration,
+    /// Deny-list, selector log and circuit breaker.
+    pub guard: Option<Arc<Guard>>,
 }
 
 impl Default for EngineConfig {
@@ -43,6 +46,7 @@ impl Default for EngineConfig {
             read_only: false,
             request_timeout: Duration::from_secs(3),
             cyclic_interval: Duration::from_millis(33),
+            guard: None,
         }
     }
 }
@@ -186,19 +190,16 @@ impl Engine {
             .cloned()
             .ok_or_else(|| RequestError::Unknown(name.to_owned()))?;
         let auto_notify = req.auto_notify;
-        if NEVER_FORWARD.contains(&name) {
-            return Err(RequestError::Refused(format!(
-                "{name} (firmware/boot command) is not supported"
-            )));
-        }
         let report = req.encode(args, kwargs)?;
         let sent = Header::parse(&report).expect("encode makes a header");
-
-        if DAEMON_LOCAL_IDS.contains(&req.report_id) {
-            // The macOS driver daemon answers these itself (driver latency).
-            // Our driver has no such settings: report zeros, swallow sets.
-            debug!(name, "daemon-local request answered locally");
-            let reply = req.returns.as_ref().map(|ty| {
+        let guard = self.cfg.guard.as_deref();
+        let record = |v: Verdict| {
+            if let Some(g) = guard {
+                g.record(name, &sent, v);
+            }
+        };
+        let zero_reply = || {
+            req.returns.as_ref().map(|ty| {
                 let h = Header {
                     id: req.report_id + 1,
                     length: (HEADER_LEN + ty.size()) as u32,
@@ -206,13 +207,27 @@ impl Engine {
                     ext3: sent.ext3,
                 };
                 envelope("single", h, layout::decode(ty, &vec![0u8; ty.size()], 0))
-            });
+            })
+        };
+        if NEVER_FORWARD.contains(&name) {
+            record(Verdict::RefusedNeverForward);
+            return Err(RequestError::Refused(format!(
+                "{name} (firmware/boot command) is not supported"
+            )));
+        }
+
+        if DAEMON_LOCAL_IDS.contains(&req.report_id) {
+            // The macOS driver daemon answers these itself (driver latency).
+            // Our driver has no such settings: report zeros, swallow sets.
+            debug!(name, "daemon-local request answered locally");
+            record(Verdict::Local);
             return Ok(Outcome {
-                reply,
+                reply: zero_reply(),
                 auto_notify: false,
             });
         }
         if self.cfg.read_only && !req.is_pure_read() {
+            record(Verdict::RefusedWrite);
             warn!(
                 name,
                 ?args,
@@ -224,6 +239,34 @@ impl Engine {
                 "read-only server: {name} would write to the device"
             )));
         }
+        if guard.is_some_and(|g| g.denies(&sent)) || crate::guard::is_known_wedge(&report) {
+            record(Verdict::DeniedGet);
+            warn!(
+                name,
+                ext2 = sent.ext2,
+                ext3 = sent.ext3,
+                "deny-list: get not forwarded, answered locally with zeros"
+            );
+            return Ok(Outcome {
+                reply: zero_reply(),
+                auto_notify: false,
+            });
+        }
+        if guard.is_some_and(Guard::tripped) {
+            record(Verdict::Tripped);
+            return Err(RequestError::Refused(
+                "device stopped answering; circuit breaker tripped (restart the server)".into(),
+            ));
+        }
+        record(Verdict::Forwarded);
+        info!(
+            name,
+            id = format_args!("{:#x}", sent.id),
+            ext2 = sent.ext2,
+            ext3 = sent.ext3,
+            len = sent.length,
+            "forward"
+        );
 
         let mut replies = self.replies.lock().await;
         let mut stale = 0;
@@ -256,6 +299,9 @@ impl Engine {
             let got = tokio::time::timeout_at(deadline, replies.recv()).await;
             let rep = match got {
                 Err(_) => {
+                    if let Some(g) = guard {
+                        g.note_timeout(name);
+                    }
                     return Err(RequestError::Timeout(
                         name.to_owned(),
                         self.cfg.request_timeout,
@@ -268,6 +314,9 @@ impl Engine {
                 continue;
             };
             if req.matches_reply(&sent, &h) {
+                if let Some(g) = guard {
+                    g.note_reply();
+                }
                 let contents = req
                     .decode_reply(&rep)
                     .ok_or_else(|| RequestError::ShortReply(name.to_owned()))?;

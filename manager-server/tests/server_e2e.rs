@@ -27,6 +27,14 @@ struct Rig {
 }
 
 async fn rig(read_only: bool, timeout: Duration) -> Rig {
+    rig_guarded(read_only, timeout, None).await
+}
+
+async fn rig_guarded(
+    read_only: bool,
+    timeout: Duration,
+    guard: Option<Arc<antelope_manager_server::guard::Guard>>,
+) -> Rig {
     let backend = FakeBackend::galaxy32()
         .read_only(read_only)
         .cyclic_period(Duration::from_millis(20));
@@ -43,6 +51,7 @@ async fn rig(read_only: bool, timeout: Duration) -> Rig {
         EngineConfig {
             read_only,
             request_timeout: timeout,
+            guard,
             ..EngineConfig::default()
         },
     );
@@ -415,4 +424,54 @@ async fn send_notification_relays_and_admin_reports_status() {
             break;
         }
     }
+}
+
+#[tokio::test]
+async fn deny_list_answers_wedge_gets_locally_and_breaker_trips() {
+    use antelope_manager_server::guard::{Guard, GuardConfig};
+    let guard = Arc::new(
+        Guard::new(
+            GuardConfig {
+                deny_gets: vec![(4, 7)],
+                trip_after: 2,
+            },
+            None,
+        )
+        .unwrap(),
+    );
+    let r = rig_guarded(true, Duration::from_millis(200), Some(Arc::clone(&guard))).await;
+    let mut c = Client::panel(r.server.control_addr().await).await;
+    // get_preamps_links is ext2 11 / ext3 0; get_mixer_links with an ext3 0
+    // override is the same selector.
+    for (m, kw) in [
+        ("get_preamps_links", json!({})),
+        ("get_mixer_links", json!({"ext3": 0})),
+        ("get_mixer", json!({"ext3": 7})),
+    ] {
+        c.call(m, json!([]), kw).await;
+        let e = c.next_non_cyclic(T).await.unwrap();
+        assert_eq!(e["type"], "single", "{m}: {e}");
+    }
+    {
+        let s = r.fake.lock().unwrap();
+        assert!(
+            !s.written.iter().any(|w| w[0] == 0x74
+                && ((w[8] == 11 && w[12] == 0) || (w[8] == 4 && w[12] == 7))),
+            "no denied get reached the device"
+        );
+    }
+    // The device stops answering mixer gets: two timeouts trip the breaker,
+    // and then even a healthy selector is no longer forwarded.
+    r.fake.lock().unwrap().silent.insert(4);
+    for _ in 0..2 {
+        c.call("get_mixer", json!([]), json!({"ext3": 0})).await;
+        let f = c.next_non_cyclic(T).await.unwrap();
+        assert!(f["error"].as_str().unwrap().contains("no reply"), "{f}");
+    }
+    assert!(guard.tripped());
+    let before = r.fake.lock().unwrap().written.len();
+    c.call("get_routing", json!([]), json!({"ext3": 0})).await;
+    let f = c.next_non_cyclic(T).await.unwrap();
+    assert!(f["error"].as_str().unwrap().contains("circuit breaker"), "{f}");
+    assert_eq!(r.fake.lock().unwrap().written.len(), before);
 }

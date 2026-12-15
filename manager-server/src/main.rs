@@ -1,17 +1,19 @@
 //! `antelope-manager-server`: a Linux Manager Server for the Galaxy 32.
 //!
 //! ```text
-//! antelope-manager-server --device /dev/galaxy0 [--read-only] [--accept-remote | --local-only]
-//! antelope-manager-server --fake [--read-only]        # simulated Galaxy 32, no hardware
+//! antelope-manager-server --device /dev/galaxy0 [--allow-writes] [--accept-remote | --local-only]
+//! antelope-manager-server --fake [--allow-writes]     # simulated Galaxy 32, no hardware
 //! ```
 
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Duration;
 
 use antelope_manager_server::backend::fake::FakeBackend;
 use antelope_manager_server::backend::galaxy::GalaxyBackend;
 use antelope_manager_server::backend::DeviceBackend;
 use antelope_manager_server::engine::{Engine, EngineConfig};
+use antelope_manager_server::guard::{Guard, GuardConfig};
 use antelope_manager_server::server::{self, BackendMeta, ServerConfig};
 use anyhow::{bail, Context, Result};
 use tracing::{error, info, warn};
@@ -21,7 +23,16 @@ usage: antelope-manager-server (--device PATH | --fake) [options]
 
   --device PATH         the Galaxy control node (snd_galaxy), e.g. /dev/galaxy0
   --fake                a simulated Galaxy 32 instead of hardware
-  --read-only           refuse every set_* and anything but 0x74 get_* reads
+  --allow-writes        forward set_* and other device-mutating requests.
+                        Default is READ-ONLY: only 0x74 get_* reads reach
+                        the device (--read-only is accepted, a no-op)
+  --deny-get E2:E3      never forward the 0x74 get with ext2 E2 / ext3 E3;
+                        answer it locally with zeros (repeatable). 11:0 is
+                        always denied (wedges the report engine)
+  --selector-log PATH   append every client request (name, header, verdict)
+                        as JSON lines
+  --trip-after N        stop forwarding after N consecutive reply timeouts
+                        (default 2; 0 = never)
   --accept-remote       accept clients from other hosts (default)
   --local-only          accept only clients on this host; announce on loopback only
   --admin-port N        first admin port to try (default 2020)
@@ -37,6 +48,8 @@ struct Args {
     device: Option<PathBuf>,
     fake: bool,
     read_only: bool,
+    guard: GuardConfig,
+    selector_log: Option<PathBuf>,
     server: ServerConfig,
     timeout: Duration,
 }
@@ -45,7 +58,9 @@ fn parse_args() -> Result<Args> {
     let mut a = Args {
         device: None,
         fake: false,
-        read_only: false,
+        read_only: true,
+        guard: GuardConfig::default(),
+        selector_log: None,
         server: ServerConfig::default(),
         timeout: Duration::from_secs(3),
     };
@@ -56,6 +71,16 @@ fn parse_args() -> Result<Args> {
             "--device" => a.device = Some(val("--device")?.into()),
             "--fake" => a.fake = true,
             "--read-only" => a.read_only = true,
+            "--allow-writes" => a.read_only = false,
+            "--deny-get" => {
+                let v = val("--deny-get")?;
+                let (e2, e3) = v
+                    .split_once(':')
+                    .with_context(|| format!("--deny-get wants EXT2:EXT3, got `{v}`"))?;
+                a.guard.deny_gets.push((e2.parse()?, e3.parse()?));
+            }
+            "--selector-log" => a.selector_log = Some(val("--selector-log")?.into()),
+            "--trip-after" => a.guard.trip_after = val("--trip-after")?.parse()?,
             "--accept-remote" => a.server.accept_remote = true,
             "--local-only" => a.server.accept_remote = false,
             "--admin-port" => a.server.admin_port = val("--admin-port")?.parse()?,
@@ -104,12 +129,15 @@ async fn main() -> Result<()> {
     if !args.read_only {
         warn!("writes are ENABLED: client set_* requests reach the device");
     }
+    let guard = Arc::new(Guard::new(args.guard.clone(), args.selector_log.as_deref())?);
+    info!(deny_gets = ?args.guard.deny_gets, trip_after = args.guard.trip_after, selector_log = ?args.selector_log, "guard");
     let link = backend.start()?;
     let engine = Engine::start(
         link,
         EngineConfig {
             read_only: args.read_only,
             request_timeout: args.timeout,
+            guard: Some(Arc::clone(&guard)),
             ..EngineConfig::default()
         },
     );
@@ -127,5 +155,8 @@ async fn main() -> Result<()> {
         }
     }
     handle.shutdown();
+    for (name, id, e2, e3, verdict, n) in guard.summary() {
+        info!("selector {name} {id:#x} ext2={e2} ext3={e3} {verdict} x{n}");
+    }
     Ok(())
 }
