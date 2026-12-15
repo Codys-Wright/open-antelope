@@ -915,6 +915,24 @@ static int gx_hw_prepare_locked(struct galaxy *g, unsigned int rate, unsigned in
 	return 0;
 }
 
+/*
+ * Rewrite one direction's ATT entries from its (unchanged) buffer pages, as the
+ * kext does on wake (TBBuffer::exitSleepMode). Done on every start: a stream
+ * restart within one driver load otherwise came back with capture reading
+ * digital silence (2026-12-14), and these writes are idempotent.
+ */
+static void gx_att_program_audio(struct galaxy *g, int dir, unsigned int first)
+{
+	struct gx_dir *dr = &g->dir[dir];
+	unsigned int i;
+
+	if (!dr->buf_ok)
+		return;
+	for (i = 0; i < GX_AUDIO_PAGES; i++)
+		gx_wr(g, GX_ATT + 4 * (first + i),
+		      (u32)(snd_sgbuf_get_addr(&dr->buf, i * 4096) >> 12));
+}
+
 /* §4.1 steps 6-8. Buffers were zeroed in .prepare (§4.1.5). hw_lock held. */
 static int gx_hw_start_locked(struct galaxy *g)
 {
@@ -932,6 +950,23 @@ static int gx_hw_start_locked(struct galaxy *g)
 		 g->hw_rate, g->hw_frames, g->hw_fpb, blocks,
 		 gx_rd(g, GX_CH_CTRL_TX_PAGE), gx_rd(g, GX_CH_CTRL_TX_CFG),
 		 gx_rd(g, GX_CH_CTRL_RX_PAGE), gx_rd(g, GX_CH_CTRL_RX_CFG));
+
+	/*
+	 * Restart hygiene (see gx_att_program_audio): acknowledge any interrupt
+	 * status left from the previous run (polling mode never reads it; the
+	 * kext's filter does on every interrupt, §5.1), and re-point the ATT at
+	 * our audio pages. Log both so a restart can be compared with the first
+	 * start after load.
+	 */
+	{
+		u32 st0 = ioread32(g->bar + GX_IRQ_STATUS);
+		u32 att0 = gx_rd(g, GX_ATT + 4 * GX_ATT_CAP_FIRST);
+
+		gx_att_program_audio(g, SNDRV_PCM_STREAM_CAPTURE, GX_ATT_CAP_FIRST);
+		gx_att_program_audio(g, SNDRV_PCM_STREAM_PLAYBACK, GX_ATT_PB_FIRST);
+		dev_info(&g->pdev->dev, "start hygiene: irq status %08x, ATT[cap0] was %08x now %08x\n",
+			 st0, att0, gx_rd(g, GX_ATT + 4 * GX_ATT_CAP_FIRST));
+	}
 
 	/* §4.1.6 / §3.4 stream descriptors */
 	gx_wr(g, GX_CH_PB_PAGE, GX_ATT_PB_FIRST);
